@@ -1,329 +1,672 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Python Programming | Skillitize</title>
+<title>Python Programming Internship | Skillitize</title>
+
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: Arial, Helvetica, sans-serif; background: #f7f9fc; color: #1b1b1b; line-height: 1.6; }
-a { text-decoration: none; }
-.header { width: 100%; min-height: 80px; padding: 0 6%; background: #ffffff; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1000; }
-.logo-container img { width: 150px; height: auto; display: block; }
-.nav ul { list-style: none; display: flex; align-items: center; gap: 30px; }
-.nav ul li a { color: #0c0000; font-size: 15px; font-weight: 500; transition: 0.3s; }
-.nav ul li a:hover { color: #7c3aed; }
-.hero-btn { display: inline-block; padding: 12px 22px; border-radius: 7px; background: #7c3aed; color: #ffffff; font-size: 14px; font-weight: 600; transition: 0.3s; }
-.hero-btn:hover { background: #6d28d9; transform: translateY(-2px); }
-.hamburger { display: none; background: transparent; border: none; cursor: pointer; }
-.hamburger span { display: block; width: 25px; height: 3px; background: #ffffff; margin: 5px 0; border-radius: 5px; }
-.detail-hero { background: linear-gradient(135deg, #111827 0%, #312e81 50%, #4c1d95 100%); padding: 70px 7% 60px; color: #ffffff; }
-.breadcrumb { font-size: 13px; color: #c4b5fd; margin-bottom: 18px; }
-.breadcrumb a { color: #c4b5fd; }
-.breadcrumb a:hover { color: #ffffff; }
-.detail-hero-text { max-width: 700px; }
-.detail-category { display: inline-block; background: #ede9fe; color: #6d28d9; padding: 5px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 14px; }
-.limited-offer-badge { display: inline-block; background: #dc2626; color: #ffffff; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; padding: 5px 12px; border-radius: 20px; margin-left: 8px; }
-.detail-hero-text h1 { font-size: 40px; line-height: 1.2; margin-bottom: 16px; }
-.detail-hero-text p { color: #e5e7eb; font-size: 16px; margin-bottom: 20px; }
-.detail-meta { display: flex; gap: 22px; flex-wrap: wrap; color: #d1d5db; font-size: 14px; }
-.detail-section { padding: 60px 7%; display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
-.detail-main { flex: 2; min-width: 300px; }
-.detail-image { width: 100%; height: 320px; border-radius: 16px; overflow: hidden; margin-bottom: 35px; }
-.detail-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.detail-main h2 { font-size: 24px; color: #111827; margin: 30px 0 14px; }
-.detail-main h2:first-child { margin-top: 0; }
-.detail-main p { color: #4b5563; font-size: 15px; margin-bottom: 12px; }
-.highlights-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 10px; }
-.highlights-list li { display: flex; align-items: flex-start; gap: 10px; color: #374151; font-size: 14px; background: #ffffff; border: 1px solid #e5e7eb; padding: 12px 14px; border-radius: 10px; }
-.highlights-list li .tick { color: #16a34a; font-weight: 800; }
-.curriculum-summary { font-size: 13px; color: #6b7280; margin-bottom: 18px; }
-.curriculum { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #ffffff; }
-.module { border-bottom: 1px solid #e5e7eb; }
-.module:last-child { border-bottom: none; }
-.module-header { width: 100%; background: #ffffff; border: none; text-align: left; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 12px; }
-.module-header:hover { background: #f9fafb; }
-.module-header-left { display: flex; align-items: center; gap: 14px; }
-.module-number { width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: #ede9fe; color: #6d28d9; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-.module-title-wrap h4 { font-size: 15px; color: #111827; margin-bottom: 3px; }
-.module-title-wrap span { font-size: 12px; color: #9ca3af; }
-.module-toggle-icon { font-size: 18px; color: #7c3aed; transition: transform 0.25s ease; flex-shrink: 0; }
-.module.open .module-toggle-icon { transform: rotate(45deg); }
-.module-lessons { list-style: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease; background: #f9fafb; padding: 0 20px; }
-.module.open .module-lessons { max-height: 400px; padding: 6px 20px 16px; }
-.module-lessons li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #4b5563; padding: 7px 0; }
-.module-lessons li::before { content: "▸"; color: #7c3aed; font-size: 12px; }
-.detail-sidebar { flex: 1; min-width: 280px; position: sticky; top: 20px; }
-.sidebar-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; padding: 28px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06); }
-.sidebar-price .current-price { font-size: 30px; font-weight: 800; color: #111827; display: block; }
-.sidebar-price .old-price { font-size: 14px; color: #9ca3af; text-decoration: line-through; }
-.sidebar-card .book-btn { display: block; text-align: center; width: 100%; padding: 14px; background: #7c3aed; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; margin: 18px 0 10px; cursor: pointer; transition: 0.3s; }
-.sidebar-card .book-btn:hover { background: #6d28d9; }
-.sidebar-note { text-align: center; font-size: 12px; color: #9ca3af; margin-bottom: 18px; }
-.sidebar-list { list-style: none; border-top: 1px solid #e5e7eb; padding-top: 16px; }
-.sidebar-list li { display: flex; justify-content: space-between; font-size: 13px; color: #4b5563; padding: 7px 0; }
-.sidebar-list li span:first-child { color: #6b7280; }
-.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(17, 24, 39, 0.6); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
-.modal-overlay.active { display: flex; }
-.modal-box { background: #ffffff; border-radius: 16px; width: 100%; max-width: 440px; padding: 30px; position: relative; max-height: 90vh; overflow-y: auto; }
-.modal-close { position: absolute; top: 16px; right: 18px; background: none; border: none; font-size: 22px; color: #9ca3af; cursor: pointer; line-height: 1; }
-.modal-close:hover { color: #111827; }
-.modal-box h3 { font-size: 21px; color: #111827; margin-bottom: 6px; }
-.modal-box .modal-sub { font-size: 13px; color: #6b7280; margin-bottom: 22px; }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
-.form-group input, .form-group select { width: 100%; padding: 11px 13px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; font-family: inherit; }
-.form-group input:focus, .form-group select:focus { outline: none; border-color: #7c3aed; }
-.form-error { font-size: 12px; color: #dc2626; margin-top: 4px; display: none; }
-.form-group.invalid input, .form-group.invalid select { border-color: #dc2626; }
-.form-group.invalid .form-error { display: block; }
-.modal-submit-btn { width: 100%; padding: 13px; background: #7c3aed; color: #ffffff; border: none; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 6px; transition: 0.3s; }
-.modal-submit-btn:hover { background: #6d28d9; }
-.booking-success { display: none; text-align: center; padding: 10px 0 4px; }
-.booking-success .success-icon { width: 56px; height: 56px; border-radius: 50%; background: #dcfce7; color: #16a34a; font-size: 28px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
-.booking-success h3 { margin-bottom: 8px; }
-.booking-success p { font-size: 14px; color: #6b7280; margin-bottom: 22px; }
-.booking-success .modal-submit-btn { background: #111827; }
-.footer { background: #111827; color: #ffffff; padding: 40px 7%; text-align: center; }
-.footer p { color: #9ca3af; font-size: 14px; }
-@media (max-width: 1000px) {
-  .nav ul { gap: 18px; }
-  .header { padding: 0 4%; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f7f9fc;color:#1b1b1b;line-height:1.6}
+a{text-decoration:none}
+
+.header{width:100%;min-height:80px;padding:0 6%;background:#f6f7f9;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1000}
+.logo-container img{width:150px;height:auto;display:block}
+.nav ul{list-style:none;display:flex;align-items:center;gap:30px}
+.nav ul li a{color:#000;font-size:15px;font-weight:500;transition:.3s}
+.nav ul li a:hover{color:#7c3aed}
+.hero-btn{display:inline-block;padding:12px 22px;border-radius:7px;background:#7c3aed;color:#fff;font-size:14px;font-weight:600;transition:.3s}
+.hero-btn:hover{background:#6d28d9;transform:translateY(-2px)}
+.hamburger{display:none;background:transparent;border:0;cursor:pointer}
+.hamburger span{display:block;width:25px;height:3px;background:#0f0000;margin:5px 0;border-radius:5px}
+
+.detail-hero{background:linear-gradient(135deg,#111827 0%,#312e81 50%,#4c1d95 100%);padding:70px 7% 60px;color:#fff}
+.breadcrumb{font-size:13px;color:#c4b5fd;margin-bottom:18px}
+.breadcrumb a{color:#c4b5fd}
+.breadcrumb a:hover{color:#fff}
+.detail-hero-text{max-width:700px}
+.detail-category{display:inline-block;background:#ede9fe;color:#6d28d9;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:14px}
+.detail-hero-text h1{font-size:40px;line-height:1.2;margin:8px 0 16px}
+.detail-hero-text p{color:#e5e7eb;font-size:16px;margin-bottom:20px}
+.detail-meta{display:flex;gap:22px;flex-wrap:wrap;color:#d1d5db;font-size:14px}
+
+.detail-section{padding:60px 7%;display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}
+.detail-main{flex:2;min-width:300px}
+.detail-image{width:100%;height:320px;border-radius:16px;overflow:hidden;margin-bottom:35px}
+.detail-image img{width:100%;height:100%;object-fit:cover;display:block}
+.detail-main h2{font-size:24px;color:#111827;margin:30px 0 14px}
+.detail-main h2:first-child{margin-top:0}
+.detail-main p{color:#4b5563;font-size:15px;margin-bottom:12px}
+
+.highlights-list{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:10px}
+.highlights-list li{display:flex;align-items:flex-start;gap:10px;color:#374151;font-size:14px;background:#fff;border:1px solid #e5e7eb;padding:12px 14px;border-radius:10px}
+.tick{color:#16a34a;font-weight:800}
+
+/* CURRICULUM */
+.py-curriculum-summary{font-size:13px;color:#6b7280;margin-bottom:18px}
+.py-curriculum{border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#fff;width:100%}
+.py-module{border-bottom:1px solid #e5e7eb;width:100%}
+.py-module:last-child{border-bottom:none}
+
+.py-module-header{
+    width:100%;
+    background:#fff;
+    border:0;
+    text-align:left !important;
+    padding:18px 20px;
+    display:flex !important;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    cursor:pointer;
+    gap:12px;
+    box-sizing:border-box;
+    color:#111827;
+    font:inherit;
 }
-@media (max-width: 750px) {
-  .header { min-height: 70px; }
-  .nav { display: none; position: absolute; top: 70px; left: 0; width: 100%; background: #111827; padding: 20px; }
-  .nav.active { display: block; }
-  .nav ul { flex-direction: column; gap: 18px; }
-  .header-btns { display: none; }
-  .hamburger { display: block; }
-  .detail-hero { padding: 50px 6% 45px; }
-  .detail-hero-text h1 { font-size: 30px; }
-  .detail-section { padding: 45px 6%; flex-direction: column; }
-  .highlights-list { grid-template-columns: 1fr; }
-  .detail-sidebar { position: static; width: 100%; }
+
+.py-module-header:hover{background:#f9fafb}
+
+.py-module-header-left{
+    display:flex !important;
+    flex:1 1 auto;
+    flex-direction:row !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:14px;
+    min-width:0;
+    text-align:left !important;
+}
+
+.py-module-number{
+    width:30px;
+    height:30px;
+    flex:0 0 30px;
+    border-radius:50%;
+    background:#ede9fe;
+    color:#6d28d9;
+    font-size:13px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.py-module-title-wrap{
+    display:block !important;
+    flex:1 1 auto;
+    min-width:0;
+    text-align:left !important;
+    margin:0 !important;
+}
+
+.py-module-title-wrap h4{
+    font-size:15px;
+    color:#111827;
+    margin:0 0 3px !important;
+    text-align:left !important;
+    line-height:1.35;
+}
+
+.py-module-title-wrap span{
+    display:block;
+    font-size:12px;
+    color:#9ca3af;
+    text-align:left !important;
+}
+
+.py-module-toggle-icon{
+    display:block !important;
+    flex:0 0 auto;
+    margin-left:auto;
+    font-size:18px;
+    color:#7c3aed;
+    transition:transform .25s ease;
+    text-align:center !important;
+}
+
+.py-module.open .py-module-toggle-icon{transform:rotate(45deg)}
+
+.py-module-lessons{
+    list-style:none;
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .3s ease;
+    background:#f9fafb;
+    padding:0 20px;
+}
+
+.py-module.open .py-module-lessons{
+    max-height:600px;
+    padding:6px 20px 16px;
+}
+
+.py-module-lessons li{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13.5px;
+    color:#4b5563;
+    padding:7px 0;
+}
+
+.py-module-lessons li:before{
+    content:"▸";
+    color:#7c3aed;
+    font-size:12px;
+}
+
+/* SIDEBAR */
+.detail-sidebar{flex:1;min-width:280px;position:sticky;top:20px}
+.sidebar-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:28px;box-shadow:0 8px 25px rgba(0,0,0,.06)}
+.book-btn{display:block;text-align:center;width:100%;padding:14px;background:#7c3aed;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:700;margin:18px 0 10px;cursor:pointer;transition:.3s}
+.book-btn:hover{background:#6d28d9}
+.sidebar-list{list-style:none;border-top:1px solid #e5e7eb;padding-top:16px}
+.sidebar-list li{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#4b5563;padding:7px 0}
+.sidebar-list li span:first-child{color:#6b7280}
+
+/* APPLICATION MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(17,24,39,.6);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:440px;padding:30px;position:relative;max-height:90vh;overflow-y:auto}
+.modal-close{position:absolute;top:16px;right:18px;background:none;border:0;font-size:22px;color:#9ca3af;cursor:pointer;line-height:1}
+.modal-close:hover{color:#111827}
+.modal-box h3{font-size:21px;color:#111827;margin-bottom:6px}
+.modal-sub{font-size:13px;color:#6b7280;margin-bottom:22px}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px}
+.form-group input,.form-group select{width:100%;padding:11px 13px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;font-family:inherit}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#7c3aed}
+.form-error{font-size:12px;color:#dc2626;margin-top:4px;display:none}
+.form-group.invalid input,.form-group.invalid select{border-color:#dc2626}
+.form-group.invalid .form-error{display:block}
+.modal-submit-btn{width:100%;padding:13px;background:#7c3aed;color:#fff;border:0;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;margin-top:6px;transition:.3s}
+.modal-submit-btn:hover{background:#6d28d9}
+.modal-submit-btn:disabled{opacity:.65;cursor:not-allowed}
+.booking-success{display:none;text-align:center;padding:10px 0 4px}
+.success-icon{width:56px;height:56px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.booking-success p{font-size:14px;color:#6b7280;margin:8px 0 22px}
+
+.footer{background:#111827;color:#fff;padding:40px 7%;text-align:center}
+.footer p{color:#9ca3af;font-size:14px}
+
+@media(max-width:1000px){
+.nav ul{gap:18px}
+.header{padding:0 4%}
+}
+
+@media(max-width:750px){
+.header{min-height:70px}
+.nav{display:none;position:absolute;top:70px;left:0;width:100%;background:#fcfcfd;padding:20px}
+.nav.active{display:block}
+.nav ul{flex-direction:column;gap:18px}
+.header-btns{display:none}
+.hamburger{display:block}
+.detail-hero{padding:50px 6% 45px}
+.detail-hero-text h1{font-size:30px}
+.detail-section{padding:45px 6%;flex-direction:column}
+.highlights-list{grid-template-columns:1fr}
+.detail-sidebar{position:static;width:100%}
 }
 </style>
 </head>
+
 <body>
 
 <header class="header">
-  <div class="logo-container">
-    <img src="Images/White PNG.png" alt="Skillitize Logo">
-  </div>
+    <div class="logo-container">
+        <img src="Images/White PNG.png" alt="Skillitize Logo">
+    </div>
 
-  <nav class="nav" id="main-nav">
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="courses.html">Courses</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#blogs">Blogs</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
-      <li><a href="index.html#testimonials">Testimonials</a></li>
-    </ul>
-  </nav>
+    <nav class="nav" id="main-nav">
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="course.html">Internships</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#blogs">Blogs</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="index.html#testimonials">Testimonials</a></li>
+        </ul>
+    </nav>
 
-  <div class="header-btns">
-    <a href="coming.html" class="hero-btn">
-      Get Started
-    </a>
-  </div>
+    <div class="header-btns">
+        <a href="coming.html" class="hero-btn">Get Started</a>
+    </div>
 
-  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
 </header>
 
 <section class="detail-hero">
-  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="courses.html">Courses</a> / <span>Python Programming</span></div>
-  <div class="detail-hero-text">
-    <span class="detail-category">Programming</span><span class="limited-offer-badge" style="display:none;">Limited Offer</span>
-    <h1>Python Programming</h1>
-    <p>Build a strong foundation in Python from first principles.</p>
-    <div class="detail-meta">
-      <span>⏱ 3 Months</span>
-      <span>🎓 Beginner</span>
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> /
+        <a href="course.html">Internships</a> /
+        <span>Python Programming</span>
     </div>
-  </div>
+
+    <div class="detail-hero-text">
+        <span class="detail-category">Programming</span>
+        <h1>Python Programming</h1>
+        <p>Build a strong foundation in Python programming through hands-on practice, problem-solving and practical projects.</p>
+        <div class="detail-meta">
+            <span>⏱ 3 Months</span>
+            <span>🎓 Beginner to Intermediate</span>
+        </div>
+    </div>
 </section>
 
 <section class="detail-section">
-  <div class="detail-main">
-    <div class="detail-image">
-      <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&q=60" alt="Python Programming">
+
+    <div class="detail-main">
+
+        <div class="detail-image">
+            <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=1200&q=60" alt="Python programming">
+        </div>
+
+        <h2>About This Course</h2>
+        <p>Learn Python from the fundamentals to practical application. This internship-style programme introduces programming concepts, control flow, data structures, functions, object-oriented programming, file handling and commonly used Python libraries. Apply what you learn through guided exercises and a final project.</p>
+
+        <h2>What You'll Learn</h2>
+
+        <ul class="highlights-list">
+            <li><span class="tick">✓</span><span>Python syntax, variables and data types</span></li>
+            <li><span class="tick">✓</span><span>Conditions, loops and problem-solving</span></li>
+            <li><span class="tick">✓</span><span>Functions and reusable code</span></li>
+            <li><span class="tick">✓</span><span>Lists, tuples, sets and dictionaries</span></li>
+            <li><span class="tick">✓</span><span>Object-oriented programming basics</span></li>
+            <li><span class="tick">✓</span><span>File handling, exceptions and libraries</span></li>
+            <li><span class="tick">✓</span><span>Working with data using Python</span></li>
+            <li><span class="tick">✓</span><span>Practical Python project</span></li>
+        </ul>
+
+        <h2>Course Curriculum</h2>
+        <p class="py-curriculum-summary">8 modules • 3 Months</p>
+
+        <div class="py-curriculum">
+
+            <div class="py-module open">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">1</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Introduction to Python</h4>
+                            <span>• Getting Started</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>What is Python and where it is used</li>
+                    <li>Features and applications of Python</li>
+                    <li>Installing Python and setting up the environment</li>
+                    <li>Using an IDE and running your first Python program</li>
+                    <li>Python syntax, comments and indentation</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">2</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Variables, Data Types & Operators</h4>
+                            <span>• Core Fundamentals</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Variables and naming conventions</li>
+                    <li>Numbers, strings and Boolean values</li>
+                    <li>Type conversion and type checking</li>
+                    <li>Arithmetic, comparison and logical operators</li>
+                    <li>Input and output operations</li>
+                    <li>String indexing, slicing and common methods</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">3</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Conditional Statements & Loops</h4>
+                            <span>• Program Flow</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>if, elif and else statements</li>
+                    <li>Nested conditional statements</li>
+                    <li>for and while loops</li>
+                    <li>range() and loop iteration</li>
+                    <li>break, continue and pass</li>
+                    <li>Nested loops and practical exercises</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">4</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Python Data Structures</h4>
+                            <span>• Collections & Data Handling</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Lists: creation, indexing and methods</li>
+                    <li>Tuples and their use cases</li>
+                    <li>Sets and set operations</li>
+                    <li>Dictionaries: keys, values and methods</li>
+                    <li>Iterating through collections</li>
+                    <li>List and dictionary comprehensions</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">5</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Functions & Modules</h4>
+                            <span>• Reusable Programming</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Defining and calling functions</li>
+                    <li>Parameters, arguments and return values</li>
+                    <li>Default and keyword arguments</li>
+                    <li>Scope of variables</li>
+                    <li>Lambda functions and basic recursion</li>
+                    <li>Importing built-in and external modules</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">6</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Object-Oriented Programming</h4>
+                            <span>• OOP Concepts</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Classes and objects</li>
+                    <li>Constructors and the __init__ method</li>
+                    <li>Instance and class attributes</li>
+                    <li>Encapsulation and inheritance</li>
+                    <li>Polymorphism and method overriding</li>
+                    <li>Practical OOP exercises</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">7</div>
+                        <div class="py-module-title-wrap">
+                            <h4>File Handling, Exceptions & Libraries</h4>
+                            <span>• Practical Python</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Reading from and writing to files</li>
+                    <li>Working with text and CSV files</li>
+                    <li>Exception handling using try, except and finally</li>
+                    <li>Debugging and common Python errors</li>
+                    <li>Introduction to NumPy</li>
+                    <li>Introduction to Pandas and basic data operations</li>
+                </ul>
+            </div>
+
+            <div class="py-module">
+                <button type="button" class="py-module-header">
+                    <div class="py-module-header-left">
+                        <div class="py-module-number">8</div>
+                        <div class="py-module-title-wrap">
+                            <h4>Practical Project & Git Basics</h4>
+                            <span>• Project Application</span>
+                        </div>
+                    </div>
+                    <span class="py-module-toggle-icon">+</span>
+                </button>
+                <ul class="py-module-lessons">
+                    <li>Planning a Python project</li>
+                    <li>Breaking a problem into smaller tasks</li>
+                    <li>Building a command-line application or data-focused project</li>
+                    <li>Testing and debugging the project</li>
+                    <li>Introduction to Git and GitHub</li>
+                    <li>Uploading and presenting your project</li>
+                </ul>
+            </div>
+
+        </div>
     </div>
 
-    <h2>About This Course</h2>
-    <p>Build a strong foundation in Python programming, problem solving, automation and application development. Great as a first programming course or a refresher for developers moving into Python.</p>
+    <aside class="detail-sidebar">
+        <div class="sidebar-card">
+            <button class="book-btn" id="open-booking-btn">Apply Now</button>
+            <ul class="sidebar-list">
+                <li><span>Duration</span><span>3 Months</span></li>
+                <li><span>Level</span><span>Beginner to Intermediate</span></li>
+                <li><span>Category</span><span>Programming</span></li>
+                <li><span>Certificate</span><span>Yes, on completion</span></li>
+            </ul>
+        </div>
+    </aside>
 
-    <h2>What You'll Learn</h2>
-    <ul class="highlights-list">
-      <li><span class="tick">✓</span><span>Core Python syntax</span></li>
-      <li><span class="tick">✓</span><span>Data structures</span></li>
-      <li><span class="tick">✓</span><span>File handling & automation</span></li>
-      <li><span class="tick">✓</span><span>Object-oriented programming</span></li>
-      <li><span class="tick">✓</span><span>Working with APIs</span></li>
-      <li><span class="tick">✓</span><span>Mini automation project</span></li>
-    </ul>
-
-    <h2>Course Curriculum</h2>
-    <p class="curriculum-summary">4 modules • 3 Months total</p>
-    <div class="curriculum">
-      <div class="module open"><button type="button" class="module-header"><div class="module-header-left"><div class="module-number">1</div><div class="module-title-wrap"><h4>Python Basics</h4><span>Weeks 1-3 • 3 lessons</span></div></div><span class="module-toggle-icon">+</span></button><ul class="module-lessons"><li>Variables, loops & conditionals</li><li>Functions basics</li><li>Working with strings</li></ul></div>
-      <div class="module"><button type="button" class="module-header"><div class="module-header-left"><div class="module-number">2</div><div class="module-title-wrap"><h4>Data Structures & OOP</h4><span>Weeks 4-6 • 3 lessons</span></div></div><span class="module-toggle-icon">+</span></button><ul class="module-lessons"><li>Lists, dicts & sets</li><li>Classes & objects</li><li>Inheritance basics</li></ul></div>
-      <div class="module"><button type="button" class="module-header"><div class="module-header-left"><div class="module-number">3</div><div class="module-title-wrap"><h4>File Handling & Automation</h4><span>Weeks 7-9 • 3 lessons</span></div></div><span class="module-toggle-icon">+</span></button><ul class="module-lessons"><li>Reading & writing files</li><li>Automating everyday tasks</li><li>Error handling</li></ul></div>
-      <div class="module"><button type="button" class="module-header"><div class="module-header-left"><div class="module-number">4</div><div class="module-title-wrap"><h4>APIs & Mini Project</h4><span>Weeks 10-12 • 3 lessons</span></div></div><span class="module-toggle-icon">+</span></button><ul class="module-lessons"><li>Consuming REST APIs</li><li>Working with JSON</li><li>Final mini project</li></ul></div>
-    </div>
-  </div>
-
-  <aside class="detail-sidebar">
-    <div class="sidebar-card">
-      <div class="sidebar-price">
-        <span class="current-price">₹5,999</span>
-        <span class="old-price">₹8,999</span>
-      </div>
-      <button class="book-btn" id="open-booking-btn">Book This Course</button>
-      <div class="sidebar-note">7-day money-back guarantee</div>
-      <ul class="sidebar-list">
-        <li><span>Duration</span><span>3 Months</span></li>
-        <li><span>Level</span><span>Beginner</span></li>
-        <li><span>Category</span><span>Programming</span></li>
-        <li><span>Certificate</span><span>Yes, on completion</span></li>
-      </ul>
-    </div>
-  </aside>
 </section>
 
 <footer class="footer">
-  <p>© 2026 Skillitize. All Rights Reserved.</p>
+    <p>© 2026 Skillitize. All Rights Reserved.</p>
 </footer>
 
+<!-- APPLICATION MODAL -->
 <div class="modal-overlay" id="booking-modal">
-  <div class="modal-box">
-    <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
+    <div class="modal-box">
 
-    <div id="booking-form-view">
-      <h3>Book This Course</h3>
-      <p class="modal-sub">Python Programming</p>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close">&times;</button>
 
-      <form id="booking-form" novalidate>
-        <div class="form-group" id="group-name">
-          <label for="book-name">Full Name</label>
-          <input type="text" id="book-name" placeholder="Your full name">
-          <div class="form-error">Please enter your name.</div>
+        <div id="booking-form-view">
+            <h3>Apply for Internship</h3>
+            <p class="modal-sub">Python Programming</p>
+
+            <form id="booking-form" novalidate>
+
+                <div class="form-group" id="group-name">
+                    <label for="book-name">Full Name</label>
+                    <input type="text" id="book-name" placeholder="Your full name" autocomplete="name">
+                    <div class="form-error">Please enter your name.</div>
+                </div>
+
+                <div class="form-group" id="group-email">
+                    <label for="book-email">Email Address</label>
+                    <input type="email" id="book-email" placeholder="you@example.com" autocomplete="email">
+                    <div class="form-error">Please enter a valid email.</div>
+                </div>
+
+                <div class="form-group" id="group-phone">
+                    <label for="book-phone">Phone Number</label>
+                    <input type="tel" id="book-phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric">
+                    <div class="form-error">Please enter a valid 10-digit phone number.</div>
+                </div>
+
+                <div class="form-group" id="group-batch">
+                    <label for="book-batch">Preferred Batch</label>
+                    <select id="book-batch">
+                        <option value="">Select a batch</option>
+                        <option value="morning">Morning (9 AM - 12 PM)</option>
+                        <option value="evening">Evening (6 PM - 9 PM)</option>
+                        <option value="weekend">Weekend Only</option>
+                    </select>
+                    <div class="form-error">Please select a batch.</div>
+                </div>
+
+                <button type="submit" class="modal-submit-btn">Submit Application</button>
+
+            </form>
         </div>
 
-        <div class="form-group" id="group-email">
-          <label for="book-email">Email Address</label>
-          <input type="email" id="book-email" placeholder="you@example.com">
-          <div class="form-error">Please enter a valid email.</div>
+        <div class="booking-success" id="booking-success-view">
+            <div class="success-icon">✓</div>
+            <h3>Application Received!</h3>
+            <p id="success-message">We've received your application. Our team will reach out shortly with the next steps.</p>
+            <button type="button" class="modal-submit-btn" id="close-success-btn">Done</button>
         </div>
 
-        <div class="form-group" id="group-phone">
-          <label for="book-phone">Phone Number</label>
-          <input type="tel" id="book-phone" placeholder="10-digit mobile number">
-          <div class="form-error">Please enter a valid phone number.</div>
-        </div>
-
-        <div class="form-group" id="group-batch">
-          <label for="book-batch">Preferred Batch</label>
-          <select id="book-batch">
-            <option value="">Select a batch</option>
-            <option value="morning">Morning (9 AM - 12 PM)</option>
-            <option value="evening">Evening (6 PM - 9 PM)</option>
-            <option value="weekend">Weekend Only</option>
-          </select>
-          <div class="form-error">Please select a batch.</div>
-        </div>
-
-        <button type="submit" class="modal-submit-btn">Confirm Booking</button>
-      </form>
     </div>
-
-    <div class="booking-success" id="booking-success-view">
-      <div class="success-icon">✓</div>
-      <h3 style="text-align:center;">Booking Received!</h3>
-      <p id="success-message">We've received your booking for this course. Our team will reach out shortly to confirm your seat.</p>
-      <button type="button" class="modal-submit-btn" id="close-success-btn">Done</button>
-    </div>
-  </div>
 </div>
 
 <script>
-  const hamburger = document.querySelector(".hamburger");
-  const nav = document.querySelector(".nav");
-  hamburger.addEventListener("click", function () {
+/* MOBILE NAVIGATION */
+const hamburger=document.querySelector(".hamburger");
+const nav=document.querySelector(".nav");
+
+hamburger.addEventListener("click",()=>{
     nav.classList.toggle("active");
-    const expanded = hamburger.getAttribute("aria-expanded") === "true";
-    hamburger.setAttribute("aria-expanded", !expanded);
-  });
+    hamburger.setAttribute(
+        "aria-expanded",
+        nav.classList.contains("active") ? "true" : "false"
+    );
+});
 
-  document.querySelectorAll(".module-header").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      btn.closest(".module").classList.toggle("open");
+/* CURRICULUM ACCORDION */
+document.querySelectorAll(".py-module-header").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        btn.closest(".py-module").classList.toggle("open");
     });
-  });
+});
 
-  const courseTitle = "Python Programming";
-  const modal = document.getElementById("booking-modal");
-  const openBookingBtn = document.getElementById("open-booking-btn");
-  const closeModalBtn = document.getElementById("modal-close-btn");
-  const closeSuccessBtn = document.getElementById("close-success-btn");
-  const bookingForm = document.getElementById("booking-form");
-  const formView = document.getElementById("booking-form-view");
-  const successView = document.getElementById("booking-success-view");
-  const successMessage = document.getElementById("success-message");
+/* APPLICATION FORM */
+const courseTitle="Python Programming";
+const modal=document.getElementById("booking-modal");
+const openBookingBtn=document.getElementById("open-booking-btn");
+const closeModalBtn=document.getElementById("modal-close-btn");
+const closeSuccessBtn=document.getElementById("close-success-btn");
+const bookingForm=document.getElementById("booking-form");
+const formView=document.getElementById("booking-form-view");
+const successView=document.getElementById("booking-success-view");
+const successMessage=document.getElementById("success-message");
 
-  function openModal() {
+function openModal(){
     modal.classList.add("active");
-    formView.style.display = "block";
-    successView.style.display = "none";
-  }
-  function closeModal() {
+    formView.style.display="block";
+    successView.style.display="none";
+}
+
+function closeModal(){
     modal.classList.remove("active");
-  }
+}
 
-  openBookingBtn.addEventListener("click", openModal);
-  closeModalBtn.addEventListener("click", closeModal);
-  closeSuccessBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) closeModal();
-  });
+function setInvalid(groupId,isInvalid){
+    document.getElementById(groupId).classList.toggle("invalid",isInvalid);
+}
 
-  function setInvalid(groupId, isInvalid) {
-    document.getElementById(groupId).classList.toggle("invalid", isInvalid);
-  }
+openBookingBtn.addEventListener("click",openModal);
+closeModalBtn.addEventListener("click",closeModal);
+closeSuccessBtn.addEventListener("click",closeModal);
 
-  bookingForm.addEventListener("submit", function (e) {
+modal.addEventListener("click",e=>{
+    if(e.target===modal)closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+    if(e.key==="Escape")closeModal();
+});
+
+bookingForm.addEventListener("submit",async e=>{
     e.preventDefault();
 
-    const nameVal = document.getElementById("book-name").value.trim();
-    const emailVal = document.getElementById("book-email").value.trim();
-    const phoneVal = document.getElementById("book-phone").value.trim();
-    const batchVal = document.getElementById("book-batch").value;
+    const nameVal=document.getElementById("book-name").value.trim();
+    const emailVal=document.getElementById("book-email").value.trim();
+    const phoneVal=document.getElementById("book-phone").value.trim();
+    const batchVal=document.getElementById("book-batch").value;
 
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phonePattern = /^[0-9]{10}$/;
+    const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phonePattern=/^[0-9]{10}$/;
 
-    let valid = true;
-    if (nameVal.length < 2) { setInvalid("group-name", true); valid = false; } else { setInvalid("group-name", false); }
-    if (!emailPattern.test(emailVal)) { setInvalid("group-email", true); valid = false; } else { setInvalid("group-email", false); }
-    if (!phonePattern.test(phoneVal)) { setInvalid("group-phone", true); valid = false; } else { setInvalid("group-phone", false); }
-    if (!batchVal) { setInvalid("group-batch", true); valid = false; } else { setInvalid("group-batch", false); }
+    let valid=true;
 
-    if (!valid) return;
+    [
+        ["group-name",nameVal.length<2],
+        ["group-email",!emailPattern.test(emailVal)],
+        ["group-phone",!phonePattern.test(phoneVal)],
+        ["group-batch",!batchVal]
+    ].forEach(([id,invalid])=>{
+        setInvalid(id,invalid);
+        if(invalid)valid=false;
+    });
 
-    successMessage.textContent =
-      "Thanks " + nameVal + "! We've received your booking for \"" + courseTitle + "\" (" + batchVal + " batch). " +
-      "Our team will contact you at " + phoneVal + " or " + emailVal + " shortly to confirm your seat.";
+    if(!valid)return;
 
-    formView.style.display = "none";
-    successView.style.display = "block";
-    bookingForm.reset();
-  });
+    const submitBtn=bookingForm.querySelector(".modal-submit-btn");
+    submitBtn.disabled=true;
+    submitBtn.textContent="Submitting...";
+
+    const data={
+        courseTitle,
+        fullName:nameVal,
+        email:emailVal,
+        phone:phoneVal,
+        batch:batchVal
+    };
+
+    try{
+        const response=await fetch("https://api.skillitize.com/book.php",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(data)
+        });
+
+        const result=await response.json();
+
+        if(!response.ok){
+            throw new Error(result.message||"Unable to submit application.");
+        }
+
+        if(result.success){
+            successMessage.textContent=result.message||
+                "We've received your application. Our team will reach out shortly with the next steps.";
+
+            formView.style.display="none";
+            successView.style.display="block";
+            bookingForm.reset();
+
+        }else if(result.errors){
+
+            if(result.errors.fullName)setInvalid("group-name",true);
+            if(result.errors.email)setInvalid("group-email",true);
+            if(result.errors.phone)setInvalid("group-phone",true);
+            if(result.errors.batch)setInvalid("group-batch",true);
+
+            alert(result.message||"Please check the form details and try again.");
+
+        }else{
+            alert(result.message||"Something went wrong. Please try again.");
+        }
+
+    }catch(error){
+        console.error("Booking Fetch Error:",error);
+        alert(error.message||"Network error. Please try again.");
+
+    }finally{
+        submitBtn.disabled=false;
+        submitBtn.textContent="Submit Application";
+    }
+});
 </script>
 
 </body>
